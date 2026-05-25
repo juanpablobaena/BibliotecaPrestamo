@@ -1,0 +1,122 @@
+.suscriptores-container {
+  padding: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.suscriptor-form {
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.form-group input[readonly] {
+  background-color: #e9ecef;
+}
+
+.validation-error {
+  color: #dc3545;
+  font-size: 0.85rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.form-actions button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.form-actions button:first-child {
+  background-color: #28a745;
+  color: white;
+}
+
+.form-actions button:nth-child(2) {
+  background-color: #007bff;
+  color: white;
+}
+
+.form-actions button:nth-child(3) {
+  background-color: #dc3545;
+  color: white;
+}
+
+.form-actions button:last-child {
+  background-color: #6c757d;
+  color: white;
+}
+
+.form-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.suscriptores-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.suscriptores-table th,
+.suscriptores-table td {
+  border: 1px solid #dee2e6;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.suscriptores-table th {
+  background-color: #343a40;
+  color: white;
+}
+
+.suscriptores-table tbody tr {
+  cursor: pointer;
+}
+
+.suscriptores-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.suscriptores-table tbody tr.selected {
+  background-color: #cce5ff;
+}

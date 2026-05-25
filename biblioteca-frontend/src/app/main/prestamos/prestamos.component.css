@@ -1,0 +1,134 @@
+.prestamos-container {
+  padding: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.prestamo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.button-group button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.btn-agregar {
+  background-color: #28a745;
+}
+
+.btn-agregar:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.btn-actualizar {
+  background-color: #007bff;
+}
+
+.btn-actualizar:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.btn-eliminar {
+  background-color: #dc3545;
+}
+
+.btn-eliminar:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+.btn-limpiar {
+  background-color: #6c757d;
+}
+
+.btn-limpiar:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+
+.button-group button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin: 0.75rem 0;
+}
+
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+span.error {
+  color: #dc3545;
+  font-size: 0.8rem;
+}
+
+.prestamos-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.prestamos-table th,
+.prestamos-table td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.prestamos-table th {
+  background-color: #343a40;
+  color: white;
+  font-weight: bold;
+}
+
+.prestamos-table tr:hover {
+  background-color: #e9ecef;
+  cursor: pointer;
+}
+
+.prestamos-table tr.selected {
+  background-color: #cce5ff;
+}

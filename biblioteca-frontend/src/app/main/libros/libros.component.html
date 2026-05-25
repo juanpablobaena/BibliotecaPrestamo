@@ -1,0 +1,67 @@
+<div class="libros-container">
+  <h2>Gestión de Libros</h2>
+
+  <div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+  <div *ngIf="mensajeError" class="alert alert-error">{{ mensajeError }}</div>
+
+  <form [formGroup]="libroForm" class="libro-form">
+    <div class="form-group">
+      <label for="codigo">Código</label>
+      <input id="codigo" type="text" formControlName="codigo" maxlength="6" />
+      <span class="error" *ngIf="libroForm.get('codigo')?.touched && libroForm.get('codigo')?.hasError('required')">
+        El código es obligatorio
+      </span>
+      <span class="error" *ngIf="libroForm.get('codigo')?.touched && libroForm.get('codigo')?.hasError('maxlength')">
+        El código no puede exceder 6 caracteres
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" formControlName="titulo" maxlength="40" />
+      <span class="error" *ngIf="libroForm.get('titulo')?.touched && libroForm.get('titulo')?.hasError('required')">
+        El título es obligatorio
+      </span>
+      <span class="error" *ngIf="libroForm.get('titulo')?.touched && libroForm.get('titulo')?.hasError('maxlength')">
+        El título no puede exceder 40 caracteres
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="autor">Autor</label>
+      <input id="autor" type="text" formControlName="autor" maxlength="80" />
+      <span class="error" *ngIf="libroForm.get('autor')?.touched && libroForm.get('autor')?.hasError('required')">
+        El autor es obligatorio
+      </span>
+      <span class="error" *ngIf="libroForm.get('autor')?.touched && libroForm.get('autor')?.hasError('maxlength')">
+        El autor no puede exceder 80 caracteres
+      </span>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="agregar()" [disabled]="selectedLibro !== null">Agregar</button>
+      <button type="button" (click)="actualizar()" [disabled]="selectedLibro === null">Actualizar</button>
+      <button type="button" (click)="eliminar()" [disabled]="selectedLibro === null">Eliminar</button>
+      <button type="button" (click)="limpiar()">Limpiar</button>
+    </div>
+  </form>
+
+  <table class="libros-table" *ngIf="libros.length > 0">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Título</th>
+        <th>Autor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let libro of libros"
+          (click)="selectLibro(libro)"
+          [class.selected]="selectedLibro?.codigo === libro.codigo">
+        <td>{{ libro.codigo }}</td>
+        <td>{{ libro.titulo }}</td>
+        <td>{{ libro.autor }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

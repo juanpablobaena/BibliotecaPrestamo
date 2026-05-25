@@ -1,0 +1,33 @@
+<div class="informes-container">
+  <h2>Informe: Préstamos Vigentes</h2>
+
+  <div *ngIf="loading" class="loading-message">
+    Cargando...
+  </div>
+
+  <div *ngIf="error && !loading" class="error-message">
+    <p>No se pudo generar el informe</p>
+    <button (click)="cargarPrestamos()">Reintentar</button>
+  </div>
+
+  <div *ngIf="!loading && !error && prestamos.length === 0" class="empty-message">
+    <p>No hay préstamos vigentes actualmente</p>
+  </div>
+
+  <table *ngIf="!loading && !error && prestamos.length > 0" class="prestamos-table">
+    <thead>
+      <tr>
+        <th>Nombre Suscriptor</th>
+        <th>Título Libro</th>
+        <th>Fecha Préstamo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prestamo of prestamos">
+        <td>{{ prestamo.nombreSuscriptor }}</td>
+        <td>{{ prestamo.tituloLibro }}</td>
+        <td>{{ prestamo.fechaPrestamo }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

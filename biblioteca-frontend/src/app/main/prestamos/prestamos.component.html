@@ -1,0 +1,71 @@
+<div class="prestamos-container">
+  <h2>Gestión de Préstamos</h2>
+
+  <form [formGroup]="prestamoForm" class="prestamo-form">
+    <div class="form-group">
+      <label for="documento">Documento del Suscriptor</label>
+      <input id="documento" type="text" formControlName="documento" maxlength="15" />
+      <span class="error" *ngIf="prestamoForm.get('documento')?.touched && prestamoForm.get('documento')?.hasError('required')">
+        El documento es obligatorio.
+      </span>
+      <span class="error" *ngIf="prestamoForm.get('documento')?.touched && prestamoForm.get('documento')?.hasError('maxlength')">
+        Máximo 15 caracteres.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="codigoLibro">Código del Libro</label>
+      <input id="codigoLibro" type="text" formControlName="codigoLibro" maxlength="6" />
+      <span class="error" *ngIf="prestamoForm.get('codigoLibro')?.touched && prestamoForm.get('codigoLibro')?.hasError('required')">
+        El código del libro es obligatorio.
+      </span>
+      <span class="error" *ngIf="prestamoForm.get('codigoLibro')?.touched && prestamoForm.get('codigoLibro')?.hasError('maxlength')">
+        El código no puede exceder 6 caracteres.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaPrestamo">Fecha de Préstamo</label>
+      <input id="fechaPrestamo" type="date" formControlName="fechaPrestamo" />
+      <span class="error" *ngIf="prestamoForm.get('fechaPrestamo')?.touched && prestamoForm.get('fechaPrestamo')?.hasError('required')">
+        La fecha de préstamo es obligatoria.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaDevolucion">Fecha de Devolución</label>
+      <input id="fechaDevolucion" type="date" formControlName="fechaDevolucion" />
+    </div>
+
+    <div class="button-group">
+      <button type="button" class="btn-agregar" (click)="agregar()" [disabled]="prestamoForm.invalid">Agregar</button>
+      <button type="button" class="btn-actualizar" (click)="actualizar()" [disabled]="prestamoForm.invalid || !selectedPrestamo">Actualizar</button>
+      <button type="button" class="btn-eliminar" (click)="eliminar()" [disabled]="!selectedPrestamo">Eliminar</button>
+      <button type="button" class="btn-limpiar" (click)="limpiar()">Limpiar</button>
+    </div>
+  </form>
+
+  <div class="message success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="message error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <table class="prestamos-table" *ngIf="prestamos.length > 0">
+    <thead>
+      <tr>
+        <th>Documento Suscriptor</th>
+        <th>Código Libro</th>
+        <th>Fecha Préstamo</th>
+        <th>Fecha Devolución</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prestamo of prestamos"
+          (click)="seleccionar(prestamo)"
+          [class.selected]="isSelected(prestamo)">
+        <td>{{ prestamo.documento }}</td>
+        <td>{{ prestamo.codigoLibro }}</td>
+        <td>{{ prestamo.fechaPrestamo }}</td>
+        <td>{{ prestamo.fechaDevolucion || '' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

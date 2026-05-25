@@ -1,0 +1,62 @@
+.informes-container {
+  padding: 1rem;
+}
+
+.loading-message {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.error-message {
+  text-align: center;
+  padding: 2rem;
+  color: #d32f2f;
+}
+
+.error-message button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.error-message button:hover {
+  background-color: #1565c0;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.prestamos-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.prestamos-table th,
+.prestamos-table td {
+  border: 1px solid #ddd;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.prestamos-table th {
+  background-color: #343a40;
+  color: white;
+  font-weight: bold;
+}
+
+.prestamos-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.prestamos-table tr:hover {
+  background-color: #e3f2fd;
+}
